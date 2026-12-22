@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tayforth Labs — Cloud Architecture &amp; Applied Software Engineering</title>
+  <meta name="description" content="Tayforth Labs is an independent UK software engineering and cloud systems practice based in Dundee, Scotland, delivering distributed backend infrastructure, developer tooling, and data platforms.">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 1.6rem;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .hero {
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 1.25rem;
+    }
+    .lead {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 2rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.72rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-outline {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: 1.55rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 2.2rem;
+      max-width: 640px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta-list {
+      list-style: none;
+      margin-top: 1rem;
+    }
+    .meta-list li {
+      padding: 0.4rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    footer {
+      padding: 2.5rem 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-inner a { color: var(--muted); text-decoration: underline; margin-left: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="/">
+        <span class="brand-mark">TF</span>
+        <span>Tayforth Labs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#approach">Engineering Practice</a>
+        <a href="#contact">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="badge">Dundee, Scotland &bull; United Kingdom</span>
+      <h1>Reliable distributed software, cloud systems, and internal developer platforms.</h1>
+      <p class="lead">Tayforth Labs partners with UK and European engineering teams to architect resilient backend services, modernise data pipelines, and build automated software workflows.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#contact">Enquire About Availability</a>
+        <a class="btn btn-outline" href="#capabilities">Explore Capabilities</a>
+      </div>
+    </div>
+
+    <section id="capabilities">
+      <h2>Core Capabilities</h2>
+      <p class="section-sub">Focused engineering delivery across backend architecture, cloud reliability, and applied developer automation.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Distributed Backend Systems</h3>
+          <p>Design and implementation of low-latency APIs, event-driven services, and fault-tolerant microservices in TypeScript, Python, Go, and Rust.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud Infrastructure &amp; DevSecOps</h3>
+          <p>Declarative infrastructure-as-code, container orchestration, observability pipelines, and UK/EU data-residency compliance across AWS and GCP.</p>
+        </div>
+        <div class="card">
+          <h3>Developer Tooling &amp; Applied AI</h3>
+          <p>Internal engineering portals, CI/CD verification harnesses, and secure enterprise LLM integration with strict auditability and data governance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach">
+      <h2>Engineering Practice</h2>
+      <p class="section-sub">Small-team senior execution without agency overhead.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Production-First Architecture</h3>
+          <p>Every engagement includes automated test suites, reproducible deployments, structured telemetry, and clear operational runbooks handed directly to your in-house team.</p>
+        </div>
+        <div class="card">
+          <h3>Security &amp; UK GDPR Alignment</h3>
+          <p>Least-privilege access controls, encrypted transport and storage, zero retention of client source data outside contracted UK/EEA environments.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Tayforth Labs</h2>
+      <p class="section-sub">For technical architecture reviews, consultancy availability, or general correspondence:</p>
+      <div class="card">
+        <h3>Studio Correspondence</h3>
+        <ul class="meta-list">
+          <li><strong>Email:</strong> <a href="mailto:hello@tayforthlabs.com" style="color:var(--accent)">hello@tayforthlabs.com</a></li>
+          <li><strong>Engineering &amp; Operations:</strong> Dundee, Scotland, United Kingdom</li>
+          <li><strong>Operating Hours:</strong> Monday – Friday, 09:00 – 17:30 GMT/BST</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Tayforth Labs. All rights reserved. Dundee, United Kingdom.</div>
+      <div>
+        <a href="/privacy.html">UK GDPR Privacy Notice</a>
+        <a href="/terms.html">Terms of Use</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
